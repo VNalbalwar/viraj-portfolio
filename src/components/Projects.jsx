@@ -8,7 +8,7 @@ import { site } from "@/content/profile";
 
 const year = (iso) => (iso ? new Date(iso).getUTCFullYear() : "");
 // sizes cycle so the grid has a rhythm instead of identical tiles
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-6", "lg:col-span-6", "lg:col-span-6", "lg:col-span-6"];
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-6", "lg:col-span-6", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
 function Card({ p, className }) {
   const reduce = useReducedMotion();
@@ -46,7 +46,7 @@ function Card({ p, className }) {
 }
 
 export default function Projects({ projects, repoCount, live }) {
-  const featured = projects.filter((p) => p.featured).slice(0, 8);
+  const featured = projects.filter((p) => p.featured).slice(0, 9);
   const rest = projects.filter((p) => !featured.includes(p)).slice(0, 12);
   return (
     <section id="projects" className="sec alt" aria-labelledby="projects-h">

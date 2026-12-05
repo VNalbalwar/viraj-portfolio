@@ -245,6 +245,13 @@ export const projectOverrides = {
     thumbKey: "synflood",
     featured: true,
   },
+  "note-flow": {
+    title: "Huddle",
+    desc: "Free collaborative documents. Several people write on one page at once, with live cursors, comments, version history and passkey sign-in.",
+    tech: ["Next.js", "Yjs", "Cloudflare", "Postgres"],
+    thumbKey: "huddle",
+    featured: true,
+  },
   "no-code-steganosafe": {
     title: "SteganoSafe",
     desc: "Hide a secret message inside an image and read it back, entirely in the browser, using LSB steganography and lossless PNG export.",
@@ -283,12 +290,6 @@ export const projectOverrides = {
     desc: "Image captioning, sentiment analysis, speech recognition and synthesis in one Flask app powered by Hugging Face Transformers.",
     tech: ["Python", "Flask", "AI"],
     thumbKey: "mindwebs",
-  },
-  "note-flow": {
-    title: "Note-Flow",
-    desc: "Real-time collaborative notes with live cursors, built on Next.js, Firebase Auth and Liveblocks.",
-    tech: ["Next.js", "TypeScript", "Firebase"],
-    thumbKey: "noteflow",
   },
   "next-js-chatbot": {
     title: "AI Streaming Chatbot",

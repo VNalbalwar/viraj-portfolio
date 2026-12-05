@@ -560,62 +560,83 @@ export function SteganosafeThumb() {
 }
 
 // ══════════════════════════════════════════════════════════════════════
-// 8. NOTE-FLOW · COLLABORATIVE EDITOR
+// 8. HUDDLE · THREE PEOPLE, ONE PAGE
 // ══════════════════════════════════════════════════════════════════════
-export function NoteFlowThumb() {
-  const cursors = [
-    { x: 258, y: 116, c: "#4080e8", name: "Pritesh" },
-    { x: 182, y: 138, c: warm,      name: "Viraj"   },
-    { x: 232, y: 150, c: purple,    name: "User3"   },
-  ];
+// Person colours and the name-tag shape (one sharp corner) come from Huddle itself.
+const HUDDLE_CYCLE = 7;
+const CHAR = 6; // monospace advance at 10px, forced with textLength
+const huddleTyping = [
+  { name: "Priya", c: "#1f66d6", y: 74,  text: "Aim: compare three sorts", from: 0.04, to: 0.44 },
+  { name: "Leo",   c: "#12a571", y: 108, text: "Run each one ten times",   from: 0.14, to: 0.54 },
+  { name: "Amara", c: "#cd2c66", y: 142, text: "Merge sort is faster",     from: 0.24, to: 0.64 },
+];
+const tagPath = (x, y, w, h) => {
+  const r = h / 2;
+  return `M${x + 1.5} ${y}H${x + w - r}a${r} ${r} 0 0 1 0 ${h}H${x + r}a${r} ${r} 0 0 1 ${-r} ${-r}V${y + 1.5}a1.5 1.5 0 0 1 1.5 -1.5Z`;
+};
+const huddleLoop = (times) => ({ duration: HUDDLE_CYCLE, times, repeat: Infinity, ease: "linear" });
 
+export function HuddleThumb() {
   return (
     <Base>
       <text x="200" y="18" textAnchor="middle" fill={dim}
-        fontSize="9" fontFamily="monospace" letterSpacing="2">NOTE-FLOW · COLLABORATIVE EDITOR</text>
+        fontSize="9" fontFamily="monospace" letterSpacing="2">HUDDLE · LIVE DOCUMENTS</text>
 
-      {/* Document frame */}
-      <rect x="78" y="30" width="244" height="156" rx="7" fill={surf} stroke={border} strokeWidth="1.5" />
-      {/* Title bar */}
-      <rect x="78" y="30" width="244" height="22" rx="7" fill={border} />
-      <rect x="78" y="42" width="244" height="10" fill={border} />
-      <circle cx="93"  cy="41" r="4.5" fill={red}   opacity="0.75" />
-      <circle cx="107" cy="41" r="4.5" fill={ambrBr} opacity="0.75" />
-      <circle cx="121" cy="41" r="4.5" fill={green}  opacity="0.75" />
-      <text x="200" y="45" textAnchor="middle" fill={dim} fontSize="7.5" fontFamily="monospace">notes.md</text>
+      {/* the shared page */}
+      <rect x="22" y="30" width="250" height="162" rx="10" fill={surf} stroke={border} strokeWidth="1.2" />
+      <text x="36" y="52" fill={ink} fontSize="11" fontFamily="monospace" fontWeight="700">Networks lab report</text>
 
-      {/* Text line stubs */}
-      <rect x="96" y="62" width="178" height="8" rx="2" fill={ink} opacity="0.7" />
-      <rect x="96" y="78" width="145" height="7" rx="2" fill={dim} opacity="0.4" />
-      <rect x="96" y="93" width="160" height="7" rx="2" fill={dim} opacity="0.4" />
-      <rect x="96" y="108" width="120" height="7" rx="2" fill={dim} opacity="0.35" />
-      <rect x="96" y="123" width="88"  height="7" rx="2" fill={amber} opacity="0.5" />
-
-      {/* Typing cursor at the end of last line */}
-      <motion.rect x="184" y="122" width="2" height="9" rx="1" fill={amber}
-        animate={{ opacity: [1, 0] }} transition={bounce(0.85)} />
-
-      {/* Cursors */}
-      {cursors.map((c, i) => (
-        <motion.g key={i}
-          animate={{ y: [0, i % 2 === 0 ? -4 : 4, 0] }}
-          transition={bounce(1.8, i * 0.65)}>
-          <polygon points={`${c.x},${c.y} ${c.x+5},${c.y+13} ${c.x+2},${c.y+10}`} fill={c.c} />
-          <rect x={c.x + 6} y={c.y + 9} width={c.name.length * 5.2 + 6} height="13" rx="4" fill={c.c} opacity="0.88" />
-          <text x={c.x + 9} y={c.y + 20} fill={bg} fontSize="7" fontFamily="monospace" fontWeight="600">{c.name}</text>
+      {/* who is here */}
+      {huddleTyping.map((p, i) => (
+        <motion.g key={p.name}
+          animate={{ opacity: [0, 0, 1, 1, 0], scale: [0.4, 0.4, 1, 1, 0.4] }}
+          transition={huddleLoop([0, p.from, p.from + 0.05, 0.94, 1])}
+          style={{ transformBox: "fill-box", transformOrigin: "50% 50%" }}>
+          <path d={tagPath(212 + i * 16, 40, 17, 17)} fill={p.c} stroke={surf} strokeWidth="1.5" />
+          <text x={220.5 + i * 16} y="51.5" textAnchor="middle" fill="#fff" fontSize="8" fontFamily="monospace" fontWeight="700">{p.name[0]}</text>
         </motion.g>
       ))}
 
-      {/* Online indicator */}
-      <rect x="96" y="162" width="78" height="16" rx="8" fill="none" stroke={green} strokeWidth="0.9" />
-      <motion.circle cx="108" cy="170" r="3" fill={green}
-        animate={{ opacity: [1, 0.3] }} transition={bounce(1)} />
-      <text x="138" y="174" textAnchor="middle" fill={green} fontSize="8" fontFamily="monospace">3 online</text>
+      {/* three people typing at once */}
+      {huddleTyping.map((p, i) => {
+        const w = p.text.length * CHAR;
+        const times = [0, p.from, p.to, 0.97, 1];
+        return (
+          <motion.g key={p.name} animate={{ opacity: [1, 1, 0, 0] }} transition={huddleLoop([0, 0.92, 0.96, 1])}>
+            <clipPath id={`huddle-line-${i}`}>
+              <motion.rect x="36" y={p.y - 11} height="16"
+                animate={{ width: [0, 0, w, w, 0] }} transition={huddleLoop(times)} />
+            </clipPath>
+            <text x="36" y={p.y} fill={ink} opacity="0.85" fontSize="10" fontFamily="monospace"
+              textLength={w} lengthAdjust="spacingAndGlyphs" clipPath={`url(#huddle-line-${i})`}>{p.text}</text>
+            <motion.g animate={{ x: [0, 0, w, w, 0] }} transition={huddleLoop(times)}>
+              <rect x="36" y={p.y - 10} width="1.6" height="13" fill={p.c} />
+              <path d={tagPath(37, p.y + 3, p.name.length * 4.8 + 10, 12)} fill={p.c} />
+              <text x="42" y={p.y + 11.5} fill="#fff" fontSize="7.5" fontFamily="monospace" fontWeight="700">{p.name}</text>
+            </motion.g>
+          </motion.g>
+        );
+      })}
 
-      <text x="270" y="174" textAnchor="middle" fill={dim} fontSize="7.5" fontFamily="monospace">Firebase · Liveblocks</text>
+      {/* sync status */}
+      <motion.circle cx="40" cy="178" r="3" fill={green} animate={{ opacity: [1, 0.3] }} transition={bounce(1)} />
+      <text x="48" y="181" fill={dim} fontSize="8" fontFamily="monospace">synced as you type</text>
 
-      <text x="200" y="212" textAnchor="middle" fill={border}
-        fontSize="8" fontFamily="monospace">Next.js · TypeScript · Firebase · Liveblocks</text>
+      {/* a comment lands on Amara's line */}
+      <motion.g
+        animate={{ opacity: [0, 0, 1, 1, 0], x: [14, 14, 0, 0, 0] }}
+        transition={huddleLoop([0, 0.66, 0.73, 0.92, 0.96])}>
+        <path d="M272 138H284" stroke="#12a571" strokeWidth="1" strokeDasharray="2 2" />
+        <rect x="284" y="112" width="100" height="52" rx="9" fill={surf} stroke="#12a571" strokeWidth="1.2" />
+        <path d={tagPath(292, 119, 14, 14)} fill="#12a571" />
+        <text x="299" y="129" textAnchor="middle" fill="#fff" fontSize="7.5" fontFamily="monospace" fontWeight="700">L</text>
+        <text x="311" y="129" fill={dim} fontSize="7.5" fontFamily="monospace">Leo</text>
+        <text x="292" y="145" fill={ink} fontSize="8" fontFamily="monospace">By how much?</text>
+        <text x="292" y="156" fill={ink} fontSize="8" fontFamily="monospace">Add a number.</text>
+      </motion.g>
+
+      <text x="200" y="209" textAnchor="middle" fill={dim}
+        fontSize="8" fontFamily="monospace">Next.js · Yjs · Durable Objects · Postgres</text>
     </Base>
   );
 }
@@ -1067,7 +1088,7 @@ export const THUMBS = {
   gentales:    GentalesThumb,
   plantid:     PlantIDThumb,
   steganosafe: SteganosafeThumb,
-  noteflow:    NoteFlowThumb,
+  huddle:      HuddleThumb,
   chatbot:     ChatbotThumb,
   pixelaura:   PixelAuraThumb,
   gpu:         GpuRecoveryThumb,
