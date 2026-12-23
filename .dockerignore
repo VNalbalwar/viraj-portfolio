@@ -9,3 +9,4 @@ node_modules
 *.md
 Dockerfile
 .dockerignore
+resume

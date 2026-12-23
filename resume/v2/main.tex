@@ -1,0 +1,264 @@
+%-------------------------
+% Resume in Latex
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+
+\begin{center}
+    {\Huge \scshape Viraj Nalbalwar} \\ \vspace{3pt}
+    % 123 Street Name, Town, State 12345 \\ \vspace{1pt}
+    \small \raisebox{-0.1\height}\faPhone\ +91 9763345872 ~ \href{mailto:virajnalbalwar@gmail.com}{\raisebox{-0.2\height}\faEnvelope\  \underline{virajnalbalwar@gmail.com}} ~ 
+    \href{https://linkedin.com/in/viraj-nalbalwar-895365255/}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin.com/in/viraj-nalbalwar}}  ~
+    \href{https://github.com/VNalbalwar}{\raisebox{-0.2\height}\faGithub\ \underline{github.com/VNalbalwar}}
+    \vspace{-7pt}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {COEP Technological University}{July 2024 - May 2027}
+    {B.Tech - Computer Science and Engineering - Final Year \textbf{(CGPA: 8.74)}}{Pune, Maharashtra}
+  \resumeSubheading
+    {Dr. Babasaheb Ambedkar Technological University}{Sep 2021 - May 2024}
+    {Diploma in Computer Engineering \textbf{(CGPA: 9.92, State Rank: 2)}}{Raigad, Maharashtra}
+\resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\vspace{-12pt}
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+    {Software Engineer}{May 2026 - July 2026}
+    {Mastercard Technology Private Limited}{Pune, Maharashtra}
+    \resumeItemListStart
+        \resumeItem{Developed Apache Spark-based Java Spring Boot migration services to transfer enterprise financial data from legacy DB2 systems to Oracle databases.}
+        \resumeItem{Built REST-triggered batch migration workflows with Apache Spark JDBC reads, partition-based processing, audit metadata handling, and Oracle target writes.}
+        \resumeItem{Added thread-safe execution controls for migration endpoints to prevent concurrent job conflicts during long-running data loads.}
+    \resumeItemListEnd
+
+    \vspace{-3pt}
+  
+    \resumeSubheading
+      {Cloud Engineer}{June 2025 - July 2025}
+      {Reliance Jio Platforms Ltd.}{Navi Mumbai, Maharashtra}
+      \resumeItemListStart
+        \resumeItem{Deployed and managed OpenStack environment on RHEL, configuring core services (Keystone, Nova, Neutron, Glance, Cinder) to enable private cloud compute and storage orchestration.}
+        \resumeItem{Configured Docker and Kubernetes workloads and built monitoring using Prometheus and Grafana to track system health, network performance, and application metrics.}
+      \resumeItemListEnd
+
+    \vspace{-3pt}
+    
+    \resumeSubheading
+      {Responsive Web Design Intern}{June 2023 - July 2023}
+      {SEED Infotech Ltd.}{Pune, Maharashtra}
+      \resumeItemListStart
+        \resumeItem{Developed production-ready web interfaces using Next.js, React.js, and Tailwind CSS, implementing component-based architecture and optimized routing for performance.}
+        \resumeItem{Followed modern development practices using Git, code reviews, and Lighthouse audits to ensure fast sub-second page load times.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\vspace{-12pt}
+\section{Projects}
+\vspace{-5pt}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+  {\href{https://github.com/VNalbalwar/static-thermal-aware-scheduler-phase-1}
+    {\textbf{Thermal-Aware Core-Level Scheduling for Kubernetes Workloads}}}
+    {Dec 2025 - Feb 2026}
+    \item[]
+    \small{\emph{Kubernetes, Go, Linux, DaemonSets}}
+    \vspace{-5pt}
+    \resumeItemListStart
+        \resumeItem{Built a thermal-aware Kubernetes scheduling system that integrates per-core temperature and utilization telemetry to improve pod placement and reduce thermal throttling.}
+        \resumeItem{Developed Linux cgroups v2-based CPU pinning mechanisms to enable intelligent core-level workload allocation.}
+    \resumeItemListEnd
+
+    \vspace{-12pt}
+    
+    \resumeProjectHeading
+        {\textbf{CloudInfraLab - OpenStack Deployment}}{June 2025 - July 2025}
+        \item[]
+        \small{\emph{RHEL, XRDP, DevStack, Docker, Kubernetes}}
+        \vspace{-5pt}
+        \resumeItemListStart
+            \resumeItem{Architected full-scale cloud lab with manual OpenStack configuration on RHEL 9.2, integrating core services for identity, image management, compute, networking, and block storage.}
+            \resumeItem{Automated virtual machine provisioning and containerized workloads using DevStack to simulate production-grade private cloud environments.}
+        \resumeItemListEnd
+
+    \vspace{-12pt}
+
+    \resumeProjectHeading
+        {\href{https://github.com/VNalbalwar/no-code-steganosafe}
+        {\textbf{SteganoSafe - Invisible Ink for the Digital Age}}}
+        {Dec 2024 - Jan 2025}
+        \item[]
+        \small{\emph{Next.js, TypeScript, Tailwind CSS}}
+        \vspace{-5pt}
+        \resumeItemListStart
+            \resumeItem{Developed web application implementing LSB steganography for secure message embedding within images, processing data entirely in-browser for enhanced privacy.}
+        \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%
+%-----------PROGRAMMING SKILLS-----------
+\vspace{-12pt}
+\section{Technical Skills}
+ \small{Java, TypeScript, SQL, Next.js, Kubernetes, Docker, OpenStack, OpenShift, Linux, Prometheus, Grafana, GitHub, iLO}
+
+
+%-----------RECOGNITIONS---------------
+\section{Recognitions}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+    {\textbf{Energy Efficiency with Sustainable Performance: Techniques, Tools, and Best Practices}}
+    {June 2026}
+\item[]
+\small{\emph{Organized by: ISC High Performance, Hamburg, Germany}}
+\vspace{-5pt}
+\resumeItemListStart
+    \resumeItem{Accepted research paper: \textbf{``Thermal-Aware Core-Level Scheduling for Kubernetes Workloads''}}
+\resumeItemListEnd
+\vspace{-10pt}
+\resumeProjectHeading
+    {\textbf{Gold Medalist - Diploma in Computer Engineering}}
+    {May 2025}
+\item[]
+\small{\emph{Dr. Babasaheb Ambedkar Technological University, Lonere}}
+\vspace{-5pt}
+
+\resumeSubHeadingListEnd
+
+        
+%-----------CERTIFICATIONS---------------
+
+% \section{Certifications}
+% \begin{itemize}[leftmargin=0.5cm, label={}]
+%   \small{\item{
+%     \href{https://www.linkedin.com/in/viraj-nalbalwar-895365255/details/certifications/}
+%          {\textbf{Linux Essentials}}{ - DBATU, Lonere} \\ \vspace{0.15cm}
+
+%     \href{https://www.guvi.in/verify-certificate?id=63106W9Z2e8B0u62lA&course=pythonHin}
+%          {\textbf{Python Programming}}{ - GUVI Geek Networks, IITM Research Park} \\ \vspace{0.15cm}
+
+%     \href{https://www.udemy.com/certificate/UC-8c00c39f-c331-4bc2-aff0-7d47e29495b4/}
+%          {\textbf{Ultimate Front-End Bootcamp}}{ - Udemy}
+%   }}
+% \end{itemize}
+\end{document}
