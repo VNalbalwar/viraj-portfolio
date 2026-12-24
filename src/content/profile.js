@@ -5,6 +5,7 @@
 //   • Projects + repo count  ← GitHub public API   (src/lib/github.js)
 //   • Blog posts + post count ← Offcuts and Hashnode RSS feeds
 //                               (src/lib/offcuts.js, src/lib/hashnode.js)
+//   • Videos + views          ← Sandwired YouTube feed (src/lib/youtube.js)
 //
 // Everything below is content GitHub/Hashnode can't provide. LinkedIn has no
 // free public API, so anything that lives there (experience, certifications,
@@ -22,6 +23,8 @@ export const site = {
   githubUser: "VNalbalwar",
   hashnodeHost: "viraj-verse.hashnode.dev",
   offcutsUrl: "https://viraj-offcuts.vercel.app",
+  youtubeUrl: "https://www.youtube.com/@sandwired",
+  youtubeChannelId: "UCBS3yoKQMTlIsb270-JQ7ew",
   resume: "/resumes/Viraj-Nalbalwar-Resume.pdf",
 };
 
@@ -30,6 +33,7 @@ export const socials = [
   { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/viraj-nalbalwar-895365255/" },
   { id: "offcuts", label: "Blog: Offcuts", href: "https://viraj-offcuts.vercel.app" },
   { id: "hashnode", label: "Blog on Hashnode", href: "https://viraj-verse.hashnode.dev/" },
+  { id: "youtube", label: "YouTube: Sandwired", href: "https://www.youtube.com/@sandwired" },
   { id: "instagram", label: "Instagram", href: "https://www.instagram.com/viraj_nalbalwar/" },
 ];
 
@@ -39,9 +43,11 @@ export const manualStats = {
   linkedinFollowers: 4349,
   linkedinFollowersLabel: "4.5k+",
   papersAccepted: 2,
-  // Used only if the GitHub / Hashnode fetch fails at build time.
+  // Used only if the GitHub / Hashnode / YouTube fetch fails.
   fallbackRepos: 28,
   fallbackPosts: 9,
+  fallbackVideos: 1,
+  fallbackViews: 17,
 };
 
 // Written to stay true as time passes: no years, seasons or "latest" claims.

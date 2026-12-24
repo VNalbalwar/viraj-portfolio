@@ -1,7 +1,7 @@
 // Shared RSS 2.0 reading for the blog feeds (Hashnode, Offcuts). Tolerant on
 // purpose: a feed with odd markup should lose a post, never break the page.
 
-const decode = (s) =>
+export const decode = (s) =>
   s
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/<[^>]+>/g, "")
@@ -13,7 +13,7 @@ const decode = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
-const tag = (xml, name) => {
+export const tag = (xml, name) => {
   const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
   return m ? decode(m[1]) : "";
 };

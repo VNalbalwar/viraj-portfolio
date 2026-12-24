@@ -3,6 +3,8 @@ const nextConfig = {
   // Self-contained server bundle for the Docker image. Vercel ignores this.
   output: "standalone",
   poweredByHeader: false,
+  // YouTube thumbnails, resized and served by next/image.
+  images: { remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }] },
   async headers() {
     return [
       {
