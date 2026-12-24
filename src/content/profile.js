@@ -346,16 +346,19 @@ export const linkedinHighlights = [
     title: "Our GPU interference paper got into IEEE HiPC 2026",
     blurb: "One workload stops hogging a shared GPU. Does the other recover instantly? We measured it.",
     when: "Nov 2026",
+    url: "https://lnkd.in/p/dPzqeedU",
   },
   {
     title: "From research to the international stage: ISC 2026, Hamburg",
     blurb: "Thermal-aware scheduling for Kubernetes, presented at the EESP workshop.",
     when: "Oct 2026",
+    url: "https://lnkd.in/p/dY63vkRp",
   },
   {
     title: "I started by memorising commands. I ended up thinking in systems.",
     blurb: "What breaking and rebuilding RHEL machines taught me on the way to RHCSA.",
     when: "Sep 2026",
+    url: "https://lnkd.in/p/dEzE85wN",
   },
 ];
 export const linkedinActivityUrl =
