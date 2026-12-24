@@ -334,12 +334,18 @@ export const projectOverrides = {
 export const hiddenRepos = ["VNalbalwar", "DTL-Exp-11", "Team-21", "mindwebs-ai"];
 
 // ── LinkedIn highlights (manual) ───────────────────────────────────────────
+// Newest first. Add new posts on top and keep the older ones. `url` links the post.
 export const linkedinHighlights = [
   {
     title: "2.5 microseconds: our GPU paper at IEEE HiPC 2026",
     blurb: "That's how soon our first probe landed after a noisy neighbour stopped hogging the GPU. I explained it on stage in Bengaluru.",
     when: "Dec 2026",
     url: "https://lnkd.in/p/da3c9uYj",
+  },
+  {
+    title: "Our GPU interference paper got into IEEE HiPC 2026",
+    blurb: "One workload stops hogging a shared GPU. Does the other recover instantly? We measured it.",
+    when: "Nov 2026",
   },
   {
     title: "From research to the international stage: ISC 2026, Hamburg",
