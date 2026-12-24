@@ -6,7 +6,7 @@ The website always serves the newest one from `public/resumes/Viraj-Nalbalwar-Re
 To make a new version, copy the newest folder, edit its `main.tex`, then build:
 
 ```bash
-cp -r resume/v6 resume/v7
+cp -r resume/v7 resume/v8
 ```
 
 ```bash
@@ -24,3 +24,4 @@ LaTeX package (on Arch: `texlive-fontsextra`).
 | v4 | Order: Education, Experience, Projects, Skills, Publications. GPU project removed, shorter skills list in two lines, fuller experience bullets. |
 | v5 | Adds CloudInfraLab as the third project. |
 | v6 | Huddle dated Nov 2026 - Dec 2026. |
+| v7 | HiPC 2026 paper marked as presented. |

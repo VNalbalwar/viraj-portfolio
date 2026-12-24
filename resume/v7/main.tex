@@ -1,0 +1,165 @@
+%-------------------------
+% Resume in Latex (version 7)
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{fontawesome5}
+\usepackage{accsupp}
+\input{glyphtounicode}
+
+% Fonts: the template's default Computer Modern, unchanged.
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% No words split across lines, so an ATS reads every keyword whole.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
+
+% Machine readable / ATS parsable
+\pdfgentounicode=1
+\hypersetup{pdftitle={Viraj Nalbalwar - Resume}, pdfauthor={Viraj Nalbalwar}}
+
+\titleformat{\section}
+  {\scshape\raggedright\large\bfseries}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{7.5pt}{4.5pt}
+\linespread{1.03}
+
+%----------Custom commands----------
+% Icons are decoration: hide them from text extraction.
+\newcommand{\icon}[1]{\BeginAccSupp{method=pdfstringdef,ActualText={}}\raisebox{-0.1\height}{#1}\EndAccSupp{}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+% Title and date, then organisation and place. Plain lines with \hfill, not
+% tables: parsers then read each date next to the entry it belongs to.
+\setlength{\parindent}{0pt}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textbf{\small #2}\par
+  \textit{\small #3}\hfill\textit{\small #4}\par}
+
+% Single heading line with a date.
+\newcommand{\headline}[2]{{\small #1}\hfill\textbf{\small #2}\par}
+
+\newcommand{\subline}[1]{{\small\textit{#1}\par}}
+
+\newenvironment{bullets}
+  {\begin{itemize}[leftmargin=0.22in, topsep=2pt, itemsep=1pt, parsep=0pt, partopsep=0pt]\small}
+  {\end{itemize}}
+
+\newcommand{\gap}{\vspace{4.5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\Huge \scshape Viraj Nalbalwar} \\ \vspace{4pt}
+  \small \icon{\faPhone}\ +91 9763345872 \quad
+  \href{mailto:virajnalbalwar@gmail.com}{\icon{\faEnvelope}\ \underline{virajnalbalwar@gmail.com}} \quad
+  \href{https://linkedin.com/in/viraj-nalbalwar-895365255/}{\icon{\faLinkedin}\ \underline{linkedin.com/in/viraj-nalbalwar}} \quad
+  \href{https://github.com/VNalbalwar}{\icon{\faGithub}\ \underline{github.com/VNalbalwar}} \\ \vspace{2pt}
+  \href{https://viraj-verse.vercel.app}{\icon{\faGlobe}\ \underline{viraj-verse.vercel.app}}
+\end{center}
+\vspace{-8pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+\entry{COEP Technological University}{July 2024 - May 2027}
+  {B.Tech - Computer Science and Engineering - Final Year \textbf{(CGPA: 8.74)}}{Pune, Maharashtra}
+\gap
+\entry{Dr. Babasaheb Ambedkar Technological University}{Sep 2021 - May 2024}
+  {Diploma in Computer Engineering \textbf{(CGPA: 9.92, State Rank: 2, Gold Medalist)}}{Raigad, Maharashtra}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\entry{Software Engineer Intern}{May 2026 - July 2026}
+  {Mastercard Technology Private Limited}{Pune, Maharashtra}
+\begin{bullets}
+  \item Built Java Spring Boot and Apache Spark services to migrate enterprise financial data from legacy DB2 to Oracle.
+  \item Designed REST-triggered batch workflows with partitioned Spark JDBC reads, audit metadata, and Oracle writes.
+  \item Added thread-safe controls to migration endpoints, preventing job conflicts during long-running data loads.
+\end{bullets}
+\gap
+\entry{Cloud Intern}{June 2025 - July 2025}
+  {Reliance Jio Platforms Ltd.}{Navi Mumbai, Maharashtra}
+\begin{bullets}
+  \item Deployed an OpenStack private cloud on RHEL, configuring Keystone, Nova, Neutron, Glance, and Cinder.
+  \item Ran Docker and Kubernetes workloads with Prometheus and Grafana monitoring for system and app metrics.
+\end{bullets}
+\gap
+\entry{Responsive Web Design Intern}{June 2023 - July 2023}
+  {SEED Infotech Ltd.}{Pune, Maharashtra}
+\begin{bullets}
+  \item Built Next.js, React.js, and Tailwind CSS interfaces, using code reviews and Lighthouse for sub-second loads.
+\end{bullets}
+
+%-----------PROJECTS-----------
+\section{Projects}
+\headline{\href{https://github.com/VNalbalwar/note-flow}{\textbf{Huddle - Real-Time Collaborative Document Editor}} $|$ \href{https://viraj-huddle.vercel.app}{\underline{Live}}}{Nov 2026 - Dec 2026}
+\subline{Next.js, TypeScript, Yjs (CRDT), Cloudflare Durable Objects, PostgreSQL}
+\begin{bullets}
+  \item Built multi-user editing with live cursors, comments, and version history, syncing Yjs CRDTs through one Durable Object per page so concurrent edits merge without overwrites.
+  \item Secured it with passkeys, two-step verification, role-based access, signed short-lived WebSocket passes, and rate limits, with automated tests that attack the sync server.
+\end{bullets}
+\gap
+\headline{\href{https://github.com/VNalbalwar/static-thermal-aware-scheduler-phase-1}{\textbf{Thermal-Aware Core-Level Scheduling for Kubernetes Workloads}}}{Dec 2025 - Feb 2026}
+\subline{Kubernetes, Go, Linux, DaemonSets}
+\begin{bullets}
+  \item Built a scheduler using per-core temperature and utilization telemetry to place pods and reduce throttling.
+  \item Developed Linux cgroups v2-based CPU pinning mechanisms to enable intelligent core-level workload allocation.
+\end{bullets}
+\gap
+\headline{\textbf{CloudInfraLab - OpenStack Deployment}}{June 2025 - July 2025}
+\subline{RHEL, XRDP, DevStack, Docker, Kubernetes}
+\begin{bullets}
+  \item Architected a cloud lab on RHEL 9.2 with manually configured identity, image, compute, network, and storage.
+  \item Automated VM provisioning and containerized workloads with DevStack to simulate a private cloud.
+\end{bullets}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+{\small
+\textbf{Languages:} Java, Python, TypeScript, C++, CUDA, SQL, Bash\par
+\textbf{Tools:} Kubernetes, Docker, OpenStack, Prometheus, Grafana, Git, iLO, Next.js, React.js, Tailwind CSS, Linux\par}
+
+%-----------PUBLICATIONS AND CERTIFICATIONS-----------
+\section{Publications and Certifications}
+\headline{\textbf{Energy Efficiency with Sustainable Performance: Techniques, Tools, and Best Practices}}{June 2026}
+\subline{Organized by: ISC High Performance, Hamburg, Germany}
+\begin{bullets}
+  \item Accepted research paper: \textbf{``Thermal-Aware Core-Level Scheduling for Kubernetes Workloads''}
+\end{bullets}
+\gap
+\headline{\textbf{Student Research Symposium}}{Dec 2026}
+\subline{Organized by: IEEE HiPC 2026, Bengaluru, India}
+\begin{bullets}
+  \item Presented paper: \textbf{``Characterizing Performance Recovery After Transient GPU Resource Interference''}
+\end{bullets}
+\gap
+\headline{\href{https://www.credly.com/badges/a5b7bd17-a540-410a-abac-a31eb230aeea}{\textbf{Red Hat Certified System Administrator (RHCSA)}} - Red Hat}{Aug 2026}
+
+\end{document}
