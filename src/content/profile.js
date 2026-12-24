@@ -143,7 +143,7 @@ export const research = [
   {
     id: "gpu",
     title: "Characterizing Performance Recovery After Transient GPU Resource Interference",
-    status: "Accepted",
+    status: "Presented",
     venue: "IEEE HiPC 2026, Student Research Symposium",
     place: "Bengaluru, India. December 16 to 19, 2026",
     question:
@@ -336,9 +336,10 @@ export const hiddenRepos = ["VNalbalwar", "DTL-Exp-11", "Team-21", "mindwebs-ai"
 // ── LinkedIn highlights (manual) ───────────────────────────────────────────
 export const linkedinHighlights = [
   {
-    title: "Our GPU interference paper got into IEEE HiPC 2026",
-    blurb: "One workload stops hogging a shared GPU. Does the other recover instantly? We measured it.",
-    when: "Nov 2026",
+    title: "2.5 microseconds: our GPU paper at IEEE HiPC 2026",
+    blurb: "That's how soon our first probe landed after a noisy neighbour stopped hogging the GPU. I explained it on stage in Bengaluru.",
+    when: "Dec 2026",
+    url: "https://lnkd.in/p/da3c9uYj",
   },
   {
     title: "From research to the international stage: ISC 2026, Hamburg",

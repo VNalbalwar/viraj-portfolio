@@ -79,7 +79,15 @@ export default function Writing({ offcutsPosts, hashnodePosts }) {
               {linkedinHighlights.map((h) => (
                 <StaggerItem as="li" key={h.title} className="row-rule py-6">
                   <p className="t-muted t-num text-[0.9rem]">{h.when}</p>
-                  <p className="mt-1 font-medium">{h.title}</p>
+                  <p className="mt-1 font-medium">
+                    {h.url ? (
+                      <a href={h.url} target="_blank" rel="noopener noreferrer" className="link">
+                        {h.title}
+                      </a>
+                    ) : (
+                      h.title
+                    )}
+                  </p>
                   <p className="t-muted mt-1">{h.blurb}</p>
                 </StaggerItem>
               ))}
