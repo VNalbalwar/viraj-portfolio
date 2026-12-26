@@ -31,7 +31,7 @@ A systems person who also builds polished front ends: published HPC research (IS
 - Light and dark themes are required.
 - Sections: intro, about, journey (experience and education), research, skills, projects, writing, videos, contact, Q&A. The reviews section is removed at Viraj's request.
 - Projects, repo count, and blog posts update from GitHub, Offcuts and Hashnode without code changes. The post count is the total across both blogs.
-- Sandwired (youtube.com/@sandwired) is Viraj's channel on how computers and AI work, from the chips up. Present it as their channel, not as a "faceless" one. Videos and view counts sync from its free feed, which lists only the newest 15.
+- Sandwired (youtube.com/@sandwired) is Viraj's channel on how computers and AI work, from the chips up. Present it as their channel, not as a "faceless" one. Videos and view counts sync from its free feed (newest 15), then its public videos page, then the saved copy in src/content/videos.js, because the feed often fails.
 - A Docker image is built and published to GitHub Container Registry by CI; Vercel remains the host.
 - SEO matters: the site should rank for his name.
 - Latest stable versions of all tooling.

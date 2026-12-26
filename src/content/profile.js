@@ -43,11 +43,9 @@ export const manualStats = {
   linkedinFollowers: 4349,
   linkedinFollowersLabel: "4.5k+",
   papersAccepted: 2,
-  // Used only if the GitHub / Hashnode / YouTube fetch fails.
+  // Used only if the GitHub / Hashnode fetch fails.
   fallbackRepos: 28,
   fallbackPosts: 9,
-  fallbackVideos: 1,
-  fallbackViews: 17,
 };
 
 // Written to stay true as time passes: no years, seasons or "latest" claims.

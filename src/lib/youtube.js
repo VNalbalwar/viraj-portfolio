@@ -1,8 +1,86 @@
-import { site, manualStats } from "@/content/profile";
+import { site } from "@/content/profile";
+import { savedVideos } from "@/content/videos";
 import { tag } from "@/lib/rss";
 
-// YouTube's free channel feed lists only the newest 15 uploads.
+// How many uploads each source lists.
 const FEED_LIMIT = 15;
+const PAGE_LIMIT = 30;
+
+// A signal of its own stops React from reusing a failed response on retry.
+const options = (headers) => ({ headers, next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) });
+
+// First choice: the channel's free feed. It has exact dates, but YouTube often
+// answers it with a 404 or 503, so it gets a few tries.
+async function readFeed() {
+  let failure;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${site.youtubeChannelId}`, options());
+      if (!res.ok) throw new Error(`feed ${res.status}`);
+      const entries = (await res.text()).match(/<entry>[\s\S]*?<\/entry>/g);
+      if (!entries) throw new Error("feed is empty");
+      const videos = entries.map((entry) => ({
+        id: tag(entry, "yt:videoId"),
+        title: tag(entry, "title"),
+        date: tag(entry, "published"),
+        views: Number(entry.match(/<media:statistics views="(\d+)"/)?.[1] || 0),
+      }));
+      return { videos, capped: videos.length >= FEED_LIMIT };
+    } catch (err) {
+      failure = err;
+      await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+    }
+  }
+  throw failure;
+}
+
+// "1.2K views" -> 1200, "No views" -> 0
+function toCount(text = "") {
+  const [, number, unit] = text.replace(/,/g, "").match(/^([\d.]+)\s*([KMB])?/i) || [];
+  if (!number) return 0;
+  return Math.round(Number(number) * ({ K: 1e3, M: 1e6, B: 1e9 }[unit?.toUpperCase()] || 1));
+}
+
+// "18h ago" or "2 months ago" -> an approximate date
+function fromAge(text = "") {
+  const [, number, unit] = text.match(/(\d+)\s*(mo|min|s|h|d|w|y)/i) || [];
+  if (!number) return null;
+  const seconds = { s: 1, min: 60, h: 3600, d: 86400, w: 604800, mo: 2592000, y: 31536000 }[unit.toLowerCase()];
+  return new Date(Date.now() - number * seconds * 1000).toISOString();
+}
+
+function findVideos(node, found = []) {
+  if (!node || typeof node !== "object") return found;
+  if (node.lockupViewModel?.contentType === "LOCKUP_CONTENT_TYPE_VIDEO") found.push(node.lockupViewModel);
+  else Object.values(node).forEach((child) => findVideos(child, found));
+  return found;
+}
+
+// Second choice: the data inside the channel's public videos page.
+async function readPage() {
+  const res = await fetch(
+    `https://www.youtube.com/channel/${site.youtubeChannelId}/videos?hl=en`,
+    options({ "Accept-Language": "en-US", Cookie: "SOCS=CAI" })
+  );
+  if (!res.ok) throw new Error(`page ${res.status}`);
+  const json = (await res.text()).match(/var ytInitialData = (\{[\s\S]*?\});<\/script>/)?.[1];
+  if (!json) throw new Error("page has no video data");
+
+  const videos = findVideos(JSON.parse(json)).map((v) => {
+    const meta = v.metadata?.lockupMetadataViewModel;
+    const parts = (meta?.metadata?.contentMetadataViewModel?.metadataRows || [])
+      .flatMap((row) => row.metadataParts || [])
+      .map((part) => part.text?.content || "");
+    return {
+      id: v.contentId,
+      title: meta?.title?.content,
+      date: fromAge(parts.find((p) => /ago$/.test(p))),
+      views: toCount(parts.find((p) => /^[\d.,]+\s*[KMB]?( views?)?$/i.test(p))),
+    };
+  });
+  if (!videos.length) throw new Error("page lists no videos");
+  return { videos, capped: videos.length >= PAGE_LIMIT };
+}
 
 // The 1280px thumbnail exists only for HD uploads; 480px always does.
 async function thumbnail(id) {
@@ -16,40 +94,39 @@ async function thumbnail(id) {
   return `${base}/hqdefault.jpg`;
 }
 
+async function readChannel() {
+  for (const read of [readFeed, readPage]) {
+    try {
+      return { live: true, ...(await read()) };
+    } catch (err) {
+      console.error(`YouTube ${read.name} failed:`, err.message);
+    }
+  }
+  return { live: false, videos: savedVideos, capped: false };
+}
+
 /**
- * Reads the channel feed once an hour (ISR). A new upload and fresh view counts
- * show up without a redeploy. No API key needed.
+ * The channel's uploads, refreshed hourly (ISR). No API key needed. Falls back
+ * from the feed to the channel page to the saved copy, so the section is never
+ * empty.
  */
 export async function getVideos() {
-  try {
-    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${site.youtubeChannelId}`, {
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) throw new Error(`YouTube ${res.status}`);
-    const xml = await res.text();
-    const videos = (xml.match(/<entry>[\s\S]*?<\/entry>/g) || [])
-      .map((entry) => {
-        const id = tag(entry, "yt:videoId");
-        const date = new Date(tag(entry, "published"));
-        return {
-          id,
-          title: tag(entry, "title"),
-          url: `https://www.youtube.com/watch?v=${id}`,
-          date: isNaN(date) ? null : date.toISOString(),
-          views: Number(entry.match(/<media:statistics views="(\d+)"/)?.[1] || 0),
-        };
-      })
-      .filter((v) => /^[\w-]{11}$/.test(v.id) && v.title);
-    if (videos[0]) videos[0].thumb = await thumbnail(videos[0].id);
-    return {
-      live: true,
-      videos,
-      videoCount: videos.length,
-      views: videos.reduce((sum, v) => sum + v.views, 0),
-      capped: videos.length >= FEED_LIMIT,
-    };
-  } catch (err) {
-    console.error("YouTube sync failed, using fallback:", err.message);
-    return { live: false, videos: [], videoCount: manualStats.fallbackVideos, views: manualStats.fallbackViews, capped: false };
-  }
+  const { live, videos: found, capped } = await readChannel();
+  const exactDates = new Map(savedVideos.map((v) => [v.id, v.date]));
+  const videos = found
+    .filter((v) => /^[\w-]{11}$/.test(v.id) && v.title)
+    .map((v) => ({
+      ...v,
+      date: exactDates.get(v.id) || v.date,
+      url: `https://www.youtube.com/watch?v=${v.id}`,
+      thumb: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`,
+    }));
+  if (videos[0]) videos[0].thumb = await thumbnail(videos[0].id);
+  return {
+    live,
+    videos,
+    videoCount: videos.length,
+    views: videos.reduce((sum, v) => sum + v.views, 0),
+    capped,
+  };
 }

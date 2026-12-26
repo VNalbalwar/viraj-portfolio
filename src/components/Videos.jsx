@@ -58,9 +58,10 @@ export default function Videos({ videos }) {
               <Stagger as="ol" className="mt-8" gap={0.045}>
                 {rest.slice(0, 4).map((v) => (
                   <StaggerItem as="li" key={v.id} className="row-rule">
-                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-baseline gap-4 py-3.5">
-                      <span className="flex-1 transition-transform duration-300 group-hover:translate-x-1.5">{v.title}</span>
-                      <ArrowUpRight size={15} aria-hidden className="shrink-0 translate-y-0.5 opacity-50 group-hover:opacity-100" />
+                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center gap-4 py-3.5">
+                      <Image src={v.thumb} alt="" width={96} height={54} className="aspect-video w-24 shrink-0 rounded-md object-cover" />
+                      <span className="flex-1 text-[0.9375rem] leading-snug transition-transform duration-300 group-hover:translate-x-1.5">{v.title}</span>
+                      <ArrowUpRight size={15} aria-hidden className="shrink-0 opacity-50 group-hover:opacity-100" />
                     </a>
                   </StaggerItem>
                 ))}
