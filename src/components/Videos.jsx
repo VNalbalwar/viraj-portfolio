@@ -8,7 +8,7 @@ const day = (iso) =>
 
 const views = (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "view" : "views"}`;
 
-export default function Videos({ videos }) {
+export default function Videos({ videos, subscribers }) {
   const [latest, ...rest] = videos;
   return (
     <section id="videos" className="sec alt" aria-labelledby="videos-h">
@@ -52,6 +52,11 @@ export default function Videos({ videos }) {
                 I take apart how computers and AI really work, from the chips up. Intuition first, then how it actually
                 works, then real numbers.
               </p>
+              {subscribers > 0 && (
+                <p className="t-num mt-4 font-medium">
+                  {subscribers.toLocaleString("en-US")} {subscribers === 1 ? "subscriber" : "subscribers"}
+                </p>
+              )}
             </FadeUp>
 
             {rest.length > 0 && (

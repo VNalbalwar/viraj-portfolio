@@ -47,7 +47,7 @@ export default async function Home() {
         <Skills />
         <Projects projects={github.projects} repoCount={github.repoCount} live={github.live} />
         <Writing offcutsPosts={offcuts.posts} hashnodePosts={hashnode.posts} />
-        <Videos videos={youtube.videos} />
+        <Videos videos={youtube.videos} subscribers={youtube.subscribers} />
         <Contact />
         <Questions />
       </main>
